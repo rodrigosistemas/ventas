@@ -1,7 +1,6 @@
 package com.supermercado.sistema_ventas.mapper;
 
-import com.supermercado.sistema_ventas.dto.request.RequestSucursalDTO;
-import com.supermercado.sistema_ventas.dto.response.ResponseSucursalDTO;
+import com.supermercado.sistema_ventas.dto.SucursalDTO;
 import com.supermercado.sistema_ventas.model.entities.Sucursal;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
@@ -13,11 +12,11 @@ public interface SucursalMapper {
 
     SucursalMapper mapper = Mappers.getMapper(SucursalMapper.class);
 
-    ResponseSucursalDTO sucursalToSucursalDTO(Sucursal sucursal);
+    SucursalDTO sucursalToSucursalDTO(Sucursal sucursal);
 
-    Sucursal sucursalDTOToSucursal(RequestSucursalDTO requestSucursalDTO);
+    Sucursal sucursalDTOToSucursal(SucursalDTO requestSucursalDTO);
 
     @Mapping(target="id", ignore=true)
-    void updateSucursalFromDto(RequestSucursalDTO dto, @MappingTarget Sucursal sucursal);
+    void updateSucursalFromDto(SucursalDTO dto, @MappingTarget Sucursal sucursal);
 
 }

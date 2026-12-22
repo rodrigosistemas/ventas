@@ -1,7 +1,6 @@
 package com.supermercado.sistema_ventas.controller;
 
-import com.supermercado.sistema_ventas.dto.request.RequestSucursalDTO;
-import com.supermercado.sistema_ventas.dto.response.ResponseSucursalDTO;
+import com.supermercado.sistema_ventas.dto.SucursalDTO;
 import com.supermercado.sistema_ventas.model.entities.Sucursal;
 import com.supermercado.sistema_ventas.service.ISucursalService;
 import jakarta.validation.Valid;
@@ -18,22 +17,22 @@ public class SucursalController {
     private ISucursalService service;
 
     @PostMapping("/sucursales")
-    public Sucursal saveSucursal(@RequestBody RequestSucursalDTO requestSucursalDTO) {
+    public Sucursal saveSucursal(@RequestBody SucursalDTO requestSucursalDTO) {
         return service.save(requestSucursalDTO);
     }
 
     @GetMapping("/sucursales")
-    public List<ResponseSucursalDTO> getAllSucursales() {
+    public List<SucursalDTO> getAllSucursales() {
         return service.getAll();
     }
 
     @GetMapping("/sucursales/{id}")
-    public ResponseSucursalDTO getSucusalById(@PathVariable("id") Long sucursalId) {
+    public SucursalDTO getSucusalById(@PathVariable("id") Long sucursalId) {
         return service.getById(sucursalId);
     }
 
     @PutMapping("/sucursales/{id}")
-    public Sucursal updateSucursal(@Valid @RequestBody RequestSucursalDTO requestSucursalDTO, @PathVariable("id") Long sucursalId) {
+    public Sucursal updateSucursal(@Valid @RequestBody SucursalDTO requestSucursalDTO, @PathVariable("id") Long sucursalId) {
         return service.update(requestSucursalDTO, sucursalId);
     }
 

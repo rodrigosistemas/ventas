@@ -1,23 +1,23 @@
 package com.supermercado.sistema_ventas.mapper;
 
-import com.supermercado.sistema_ventas.model.entities.Producto;
 import com.supermercado.sistema_ventas.dto.ProductoDTO;
+import com.supermercado.sistema_ventas.model.entities.Producto;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.MappingTarget;
 import org.mapstruct.factory.Mappers;
 
 @Mapper
-public interface ProductoMapper {
+public interface IProductoMapper {
 
-    ProductoMapper mapper = Mappers.getMapper(ProductoMapper.class);
+    IProductoMapper mapper = Mappers.getMapper(IProductoMapper.class);
 
     ProductoDTO productoToProductDTO(Producto product);
 
     Producto productoDTOToProducto(ProductoDTO productoDTO);
 
-    // Recomended by MapStruct; this updates the entity whitout return the object
-    @Mapping(target = "id", ignore = true) // Don't copy id value to ProductEntity
+    // Actualiza la Entidad existente con los datos del DTO
+    @Mapping(target = "id", ignore = true) // No copia el valor hacia la Entidad
     void updateProductoFromDto(ProductoDTO dto, @MappingTarget Producto producto);
 
 }

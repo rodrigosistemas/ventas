@@ -3,8 +3,10 @@ package com.supermercado.sistema_ventas.config;
 import com.supermercado.sistema_ventas.enums.CategoriaProducto;
 import com.supermercado.sistema_ventas.model.entities.Producto;
 import com.supermercado.sistema_ventas.model.entities.Sucursal;
+import com.supermercado.sistema_ventas.model.entities.Usuario;
 import com.supermercado.sistema_ventas.model.repository.IProductoRepository;
 import com.supermercado.sistema_ventas.model.repository.ISucursalRepository;
+import com.supermercado.sistema_ventas.model.repository.IUsuarioRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Profile;
@@ -28,9 +30,9 @@ public class DevDatabaseInitializer implements CommandLineRunner {
 
         // Insert sucursales
         sucursalRepository.saveAll(Arrays.asList(
-                new Sucursal(null, "Supermercados Peruanos S.A.", "Plaza Vea - Miraflores", "Av. Arequipa 4651, Miraflores", "20100070970"),
-                new Sucursal(null, "Cencosud Retail Peru S.A.", "Wong - San Isidro", "Ovalo Gutierrez S/N, San Isidro", "20109072177"),
-                new Sucursal(null, "Hipermercados Tottus S.A.", "Tottus - Jockey Plaza", "Av. Javier Prado Este 4200, Surco", "20508565934")
+                new Sucursal(null, "Supermercados Peruanos S.A.", "Av. Arequipa 4651, Miraflores"),
+                new Sucursal(null, "Cencosud Retail Peru S.A.", "Ovalo Gutierrez S/N, San Isidro"),
+                new Sucursal(null, "Hipermercados Tottus S.A.", "Av. Javier Prado Este 4200, Surco")
         ));
 
         productoRepository.saveAll(Arrays.asList(

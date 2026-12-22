@@ -1,5 +1,6 @@
 package com.supermercado.sistema_ventas.model.entities;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.supermercado.sistema_ventas.enums.CategoriaProducto;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -15,12 +16,13 @@ import java.math.BigDecimal;
 @Entity
 @NoArgsConstructor
 @AllArgsConstructor
+@JsonInclude(JsonInclude.Include.NON_NULL)
 public class Producto {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    private String nombre;
+    private String nombreProducto;
     private CategoriaProducto categoriaProducto;
     private BigDecimal precioActual;
 

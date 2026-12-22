@@ -19,9 +19,7 @@ public class VentaServiceImpl implements IVentaService {
 
     @Override
     public ResponseVentaDTO save(RequestVentaDTO requestVentaDTO) {
-        // 1. Convert DTO to Entity for saving
         Venta venta = VentaMapper.mapper.ventaDTOToVenta(requestVentaDTO);
-        // 2. Save sale in bd
         Venta ventaSaved = repository.save(venta);
         return VentaMapperImpl.mapper.ventaToVentaDTO(ventaSaved);
     }

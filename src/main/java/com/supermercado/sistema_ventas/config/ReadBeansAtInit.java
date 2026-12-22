@@ -1,4 +1,4 @@
-package com.supermercado.sistema_ventas.config;
+/*package com.supermercado.sistema_ventas.config;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.context.event.ApplicationReadyEvent;
@@ -29,3 +29,4 @@ public class ReadBeansAtInit {
     }
 
 }
+*/

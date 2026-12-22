@@ -1,7 +1,6 @@
 package com.supermercado.sistema_ventas.service;
 
-import com.supermercado.sistema_ventas.dto.request.RequestSucursalDTO;
-import com.supermercado.sistema_ventas.dto.response.ResponseSucursalDTO;
+import com.supermercado.sistema_ventas.dto.SucursalDTO;
 import com.supermercado.sistema_ventas.mapper.SucursalMapper;
 import com.supermercado.sistema_ventas.model.entities.Sucursal;
 import com.supermercado.sistema_ventas.model.repository.ISucursalRepository;
@@ -19,23 +18,23 @@ public class SucursalServiceImpl implements ISucursalService {
     private ISucursalRepository repository;
 
     @Override
-    public Sucursal save(RequestSucursalDTO requestSucursalDTO) {
+    public Sucursal save(SucursalDTO requestSucursalDTO) {
         Sucursal sucursal = SucursalMapper.mapper.sucursalDTOToSucursal(requestSucursalDTO);
         repository.save(sucursal);
         return sucursal;
     }
 
     @Override
-    public List<ResponseSucursalDTO> getAll() {
+    public List<SucursalDTO> getAll() {
         List<Sucursal> sucursales = repository.findAll();
-        List<ResponseSucursalDTO> sucursalesDtos = sucursales.stream()
+        List<SucursalDTO> sucursalesDtos = sucursales.stream()
                 .map(sucursal -> SucursalMapper.mapper.sucursalToSucursalDTO(sucursal))
                 .collect(Collectors.toList());
         return sucursalesDtos;
     }
 
     @Override
-    public ResponseSucursalDTO getById(Long sucursalId) {
+    public SucursalDTO getById(Long sucursalId) {
         Optional<Sucursal> sucursalOpt = repository.findById(sucursalId);
         if (sucursalOpt.isPresent()) {
             Sucursal sucursal = sucursalOpt.get(); // If a value is present then return the value
@@ -46,7 +45,7 @@ public class SucursalServiceImpl implements ISucursalService {
     }
 
     @Override
-    public Sucursal update(RequestSucursalDTO requestSucursalDTO, Long sucursalId) {
+    public Sucursal update(SucursalDTO requestSucursalDTO, Long sucursalId) {
         return repository.findById(sucursalId)
                 .map(existingSucursal -> {
                     // Mapper here

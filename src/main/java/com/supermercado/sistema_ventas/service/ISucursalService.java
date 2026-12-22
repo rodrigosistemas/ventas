@@ -1,7 +1,6 @@
 package com.supermercado.sistema_ventas.service;
 
-import com.supermercado.sistema_ventas.dto.request.RequestSucursalDTO;
-import com.supermercado.sistema_ventas.dto.response.ResponseSucursalDTO;
+import com.supermercado.sistema_ventas.dto.SucursalDTO;
 import com.supermercado.sistema_ventas.model.entities.Sucursal;
 
 import java.util.List;
@@ -9,16 +8,16 @@ import java.util.List;
 public interface ISucursalService {
 
     //Create
-    Sucursal save(RequestSucursalDTO requestSucursalDTO);
+    Sucursal save(SucursalDTO requestSucursalDTO);
 
     //Read
-    List<ResponseSucursalDTO> getAll();
+    List<SucursalDTO> getAll();
 
     // Read byId
-    ResponseSucursalDTO getById(Long sucursalId);
+    SucursalDTO getById(Long sucursalId);
 
     //Update
-    Sucursal update(RequestSucursalDTO requestSucursalDTO, Long sucursalId);
+    Sucursal update(SucursalDTO requestSucursalDTO, Long sucursalId);
 
     //Delete
     void deleteById(Long sucursalId);

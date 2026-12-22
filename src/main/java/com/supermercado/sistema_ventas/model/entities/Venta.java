@@ -19,7 +19,6 @@ public class Venta {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private LocalDate fecha;
-    // Agregar estado por defecto
     private EstadoVenta estado;
     @ManyToOne
     private Sucursal sucursal;

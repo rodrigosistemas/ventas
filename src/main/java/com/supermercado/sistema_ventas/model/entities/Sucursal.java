@@ -17,9 +17,7 @@ public class Sucursal {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    private String rs;
     private String nomComercial;
     private String direccion;
-    private String RUC;
 
 }

@@ -1,7 +1,7 @@
 package com.supermercado.sistema_ventas.service;
 
 import com.supermercado.sistema_ventas.dto.ProductoDTO;
-import com.supermercado.sistema_ventas.mapper.ProductoMapper;
+import com.supermercado.sistema_ventas.mapper.IProductoMapper;
 import com.supermercado.sistema_ventas.model.entities.Producto;
 import com.supermercado.sistema_ventas.model.repository.IProductoRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -19,19 +19,19 @@ public class ProductoServiceImpl implements IProductoService {
 
     @Override
     public ProductoDTO save(ProductoDTO productoDTO) {
-        // 1. Convert DTO to Entity for saving
-        Producto producto = ProductoMapper.mapper.productoDTOToProducto(productoDTO);
-        // 2. Save product in bd
+        // Convertimos a una entidad el DTO
+        Producto producto = IProductoMapper.mapper.productoDTOToProducto(productoDTO);
+        // Guardamos la entidad en BD
         Producto productoSaved = repository.save(producto);
-        // 3. Convert entity saved in bd to response
-        return ProductoMapper.mapper.productoToProductDTO(productoSaved);
+        // Devolvemos la entidad como DTO
+        return IProductoMapper.mapper.productoToProductDTO(productoSaved);
     }
 
     @Override
     public List<ProductoDTO> getAll() {
         List<Producto> productos = repository.findAll();
         List<ProductoDTO> productoDTOS = productos.stream()
-                .map(producto -> ProductoMapper.mapper.productoToProductDTO(producto))
+                .map(producto -> IProductoMapper.mapper.productoToProductDTO(producto))
                 .collect(Collectors.toList());
         return productoDTOS;
     }
@@ -39,12 +39,11 @@ public class ProductoServiceImpl implements IProductoService {
     @Override
     public ProductoDTO getById(Long productoId) {
         Optional<Producto> productoOpt = repository.findById(productoId);
-        if (productoOpt.isPresent()) {
-            Producto producto = productoOpt.get(); // If a value is present then return the value
-            return ProductoMapper.mapper.productoToProductDTO(producto);
+        if (productoOpt.isPresent()) { // Si el valor está presente; retornamos el valor
+            Producto producto = productoOpt.get();
+            return IProductoMapper.mapper.productoToProductDTO(producto);
         }
         return null;
-        // Also can be represented in a functional way
     }
 
     @Override
@@ -52,7 +51,7 @@ public class ProductoServiceImpl implements IProductoService {
         return repository.findById(productoId)
                 .map(existingProducto -> {
                     // Mapper here
-                    ProductoMapper.mapper.updateProductoFromDto(productoDTO, existingProducto);
+                    IProductoMapper.mapper.updateProductoFromDto(productoDTO, existingProducto);
 
                     return repository.save(existingProducto);
                 }).orElseThrow(() -> new RuntimeException("Producto no encontrado con id: " + productoId));
